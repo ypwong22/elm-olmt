@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov, initially based on the patch creasted by Ryan Knox rgknox@lbl.gov. Please contact if using in published work. RK: The calibration uses the following datasets: ... </notes> 
+  <base_file>##BASEFILE##</base_file>
+  <new_file>##CDLFILE##</new_file>
+  <pft_trim_list>1,1,1,1,1,1,1,1,1,1</pft_trim_list>
+  <parameters>
+    <pft_group ids="1,2,3,4,5,6,7,8,9,10">
+    </pft_group>
+	 
+    <non_pft_group>	
+    </non_pft_group>	
+  </parameters>
+</all>

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+FATES_DIR="${HOME}/models/E3SM/components/elm/src/external_models/fates/parameter_files/"
+PATCH_DIR="${HOME}/models/OLMT/data/lnd/clm2/paramdata/patch/"
+
+#API='api44.1.0'
+#PATCH_FILE="patch_${API}_${1}.json"
+#PATCH_FILE="patch_default_bciopt224.json"
+PATCH_FILE=$1
+#BASE_FILE="fates_params_default_${API}_altbins.json"
+#NEW_FILE="fates_params_${API}_${1}.json"
+
+cd $FATES_DIR
+../tools/batch_patch_params.py --fin=${PATCH_DIR}${PATCH_FILE}
+
+
+
+# END #

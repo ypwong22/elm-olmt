@@ -1,0 +1,39 @@
+#!/bin/bash
+
+# clean parameter file to modify - will be copied to OUT filename
+FATES_PARAMF=( fates_params_default_1pft.nc )
+FATES_PARAMF_OUT=( fates_params_stor8.nc )
+#FATES_PARAMF_OUT=$FATES_PARAMF
+
+# fates variable name to modify
+#PARAM=( fates_wood_density )
+#PARAM=( fates_wood_density fates_wood_density )
+PARAM=( fates_allom_d2h1 fates_allom_d2h2 fates_allom_d2h3 fates_prt_alloc_priority )
+PARAM=( fates_allom_d2h1 fates_allom_d2h2 fates_allom_d2h3 fates_prt_alloc_priority fates_leaf_vcmax25top fates_leaf_stor_priority )
+PARAM=( fates_allom_d2h1 fates_allom_d2h2 fates_allom_d2h3 fates_allom_hmode fates_prt_alloc_priority fates_leaf_vcmax25top fates_leaf_stor_priority fates_root_long fates_leaf_long fates_mort_scalar_cstarvation fates_alloc_storage_cushion fates_maintresp_reduction_curvature fates_maintresp_reduction_intercept fates_prt_nitr_stoich_p1 fates_prt_nitr_stoich_p2 )
+#PARAM=( fates_allom_d2h1 fates_allom_d2h2 fates_allom_d2h3 fates_prt_alloc_priority fates_recruit_initd )
+# pft number to modify
+PFT_NUM=( 4 4 4 4 4 4)
+PFT_NUM=( 4 4 4 4 4 4 4 )
+PFT_NUM=( 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 )
+#PFT_NUM=( 4 3 )
+
+# values to set variables
+PARAM_VAL=( "0.3734" "0.8833" "0." "1,1,1,2,0,3" "300" "0" )
+PARAM_VAL=( "58.12" "1.232" "79.74" "5" "1,2,3,3,0,4" "100" "0" "5" "5" "0.001" "5" "1" "2" "0.01,0.0001,0.024,1e-8,0,0.0047" "0.01,0.0001,0.024,1e-8,0,0.0047" )
+#PARAM_VAL=( 0.51 0.72 )
+
+ARGS="--fin ${FATES_PARAMF_OUT} --fout ${FATES_PARAMF_OUT} --O"
+
+echo ${ARGS}
+cd /home/ageela/data/param_files
+cp ${FATES_PARAMF} ${FATES_PARAMF_OUT} 
+echo cp ${FATES_PARAMF} ${FATES_PARAMF_OUT}
+
+((e=${#PARAM[*]}-1))
+for s in `seq 0 $e` ;do
+python modify_fates_paramfile.py ${ARGS} --var ${PARAM[$s]} --pft ${PFT_NUM[$s]} --val ${PARAM_VAL[$s]}
+done
+
+echo
+echo

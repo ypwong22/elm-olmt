@@ -1,0 +1,38 @@
+#!/bin/bash
+
+API='api33.0.0'
+BASE_CDL_FILE="fates_params_${API}_${1}.cdl"
+PATCH_FILE="patch_multiPFT"
+
+PATCH_DIR="${HOME}/models/OLMT/data/lnd/clm2/paramdata/"
+FATES_DIR="${HOME}/models/E3SM/components/elm/src/external_models/fates/parameter_files/"
+
+NPFT=( 2 3 5 7 10 15 )
+NPFT=( 5 10 15 )
+NPFT=( 5 )
+
+cp "${PATCH_DIR}cdl/$BASE_CDL_FILE" $FATES_DIR
+
+for i in ${NPFT[@]}; do
+  CDL_FILE="fates_params_${API}_${1}_multiPFT${i}.cdl"
+  NC_FILE="fates_params_${API}_${1}_multiPFT${i}.nc"
+  PATCH_FILEI="${PATCH_FILE}${i}.xml"
+
+  cp $PATCH_FILEI $FATES_DIR
+  cd $FATES_DIR
+  sed -i "s/##BASEFILE##/${BASE_CDL_FILE}/" $PATCH_FILEI
+  sed -i "s/##CDLFILE##/${CDL_FILE}/"       $PATCH_FILEI
+ 
+  ../tools/BatchPatchParams.py --f ${PATCH_FILEI}
+  mv $CDL_FILE "${PATCH_DIR}cdl"
+  rm "${FATES_DIR}$PATCH_FILEI"    
+  
+  cd "${PATCH_DIR}cdl"
+  ncgen -o ../$NC_FILE $CDL_FILE
+  cd "${PATCH_DIR}patch"
+done
+
+rm "${FATES_DIR}$BASE_CDL_FILE"
+
+
+# END #

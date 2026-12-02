@@ -545,7 +545,7 @@ class ELMcase():
             fname = self.OLMTdir+'/temp/fates_paramfile.'+self.fates_param_type
             pft_indices = ''
             for pf in range(0,self.pft_duplicates):
-                pft_indices = pft_indices+str(self.fates_pft)+','
+                pft_indices = pft_indices+str(self.fates_pft+1)+','
             swapper_path = self.modelroot+'/components/elm/src/external_models/fates/tools/pft_index_swapper.py'
             swapcmd=swapper_path+' --pft-indices='+pft_indices[:-1]+' --fin='+fbase+' --fout='+fname+' --silent'
             os.system(swapcmd)
@@ -553,7 +553,7 @@ class ELMcase():
             fname = self.OLMTdir+'/temp/fates_paramfile.'+self.fates_param_type
             if (self.fates_param_type == 'json'):
                 swapper_path = self.modelroot+'/components/elm/src/external_models/fates/tools/pft_index_swapper.py'
-                swapcmd=swapper_path+' --pft-indices=0,'+f'{self.fates_pft}'+' --fin='+fbase+' --fout='+fname+' --silent'
+                swapcmd=swapper_path+' --pft-indices='+str(self.fates_pft+1)+' --fin='+fbase+' --fout='+fname+' --silent'
                 os.system(swapcmd)
             else:
                 os.system('ncks -O -d fates_pft,'+str(self.fates_pft)+','+str(self.fates_pft)+' ' \
@@ -612,11 +612,11 @@ class ELMcase():
     #original resolution to get them correct domain, surface and land use files.
     if (self.apptainer != ''):
       cmd = 'apptainer exec --bind '+self.apptainer_bind+' --pwd '+self.modelroot+'/cime/scripts '+ \
-              self.apptainer+' ./create_newcase --case '+self.casedir+ \
+              self.apptainer+' ./create_newcase --case '+self.casedir+ ' --driver mct' \
            ' --mach docker --compset '+self.compset+' --res '+self.res+' --walltime '+timestr+ \
            ' --handle-preexisting-dirs u' 
     else:
-      cmd = './create_newcase --case '+self.casedir+' --mach '+self.machine+' --compset '+ \
+      cmd = './create_newcase --case '+self.casedir+' --driver mct --mach '+self.machine+' --compset '+ \
            self.compset+' --res '+self.res+' --walltime '+timestr+' --handle-preexisting-dirs u' 
     if (self.project != ''):
       cmd = cmd+' --project '+self.project
@@ -918,11 +918,13 @@ class ELMcase():
     if ('ED' in self.compset or 'FATES' in self.compset):
         if 'CN' in self.nutrients:
           #Note, if carbon only, use parteh_mode = 1.
-          self.customize_namelist(variable='fates_parteh_mode',value='2')
+          self.customize_namelist(variable='fates_parteh_mode',value="'cnp'")
           bldnml = '" -nutrient '+self.nutrients.lower()+' -nutrient_comp_pathway '+ \
                   self.nutrient_comp.lower()+' -soil_decomp '+self.soil_decomp.lower()+'"'
           bldnml = bldnml.replace('cnt','century')
           self.xmlchange('ELM_BLDNML_OPTS',append=bldnml)
+        else:
+          self.customize_namelist(variable='fates_parteh_mode',value="'carbon_only'")
         self.customize_namelist(variable='fates_paramfile',value="'"+self.rundir+"/fates_paramfile."+ \
           self.fates_param_type+"'")
         #if (self.fates_logging):
@@ -959,10 +961,10 @@ class ELMcase():
 
     #set domain file information
     if (domainfile == ''):
-      #self.xmlchange('ATM_DOMAIN_PATH',value='"\${RUNDIR}"')
-      #self.xmlchange('LND_DOMAIN_PATH',value='"\${RUNDIR}"')
-      self.xmlchange('ATM_DOMAIN_PATH',value='"${RUNDIR}"')
-      self.xmlchange('LND_DOMAIN_PATH',value='"${RUNDIR}"')
+      self.xmlchange('ATM_DOMAIN_PATH',value='"\${RUNDIR}"')
+      self.xmlchange('LND_DOMAIN_PATH',value='"\${RUNDIR}"')
+      #self.xmlchange('ATM_DOMAIN_PATH',value='"${RUNDIR}"')
+      #self.xmlchange('LND_DOMAIN_PATH',value='"${RUNDIR}"')
       self.xmlchange('ATM_DOMAIN_FILE',value='domain.nc')
       self.xmlchange('LND_DOMAIN_FILE',value='domain.nc')
     else:
@@ -1273,10 +1275,11 @@ class ELMcase():
                 stdout=log_file)
             jobnum=0
     else:
-        #code.interact(local=dict(globals(), **locals())) 
+        print("OLMT submit cmd:", cmd)
         result = subprocess.run(cmd, stderr=subprocess.STDOUT, \
                 stdout=subprocess.PIPE, text=True)
         output = result.stdout.strip()
+        print("OLMT submit output:", output)
         jobnum = int(output.split()[-1])
         print('\nSubmitted '+str(jobnum))
     os.chdir(self.OLMTdir)

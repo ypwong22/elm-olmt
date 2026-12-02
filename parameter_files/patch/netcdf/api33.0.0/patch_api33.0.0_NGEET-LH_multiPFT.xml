@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov, initially based on the patch creasted by Ryan Knox rgknox@lbl.gov. Please contact if using in published work. RK: The calibration uses the following datasets: ... </notes> 
+  <base_file>fates_params_api33.0.0_NGEET-LH_RK-bci.cdl</base_file>
+  <new_file>fates_params_api33.0.0_NGEET-LH_multiPFT.cdl</new_file>
+  <pft_trim_list>1,1,1,1,1</pft_trim_list>
+  <parameters>
+    <pft_group ids="1,2,3,4,5">
+	 <!--recruitment, mortality--> 
+         <!-- 
+	 <fates_recruit_seed_supplement>0.001,0.001</fates_recruit_seed_supplement>
+         <fates_mort_bmort>0.013,0.013</fates_mort_bmort>
+	 <fates_mort_scalar_cstarvation>0.02956,0.02956</fates_mort_scalar_cstarvation>
+	 -->
+     </pft_group>
+	 
+     <non_pft_group>	
+         <!--canopy dynamics --> 
+         <!-- 
+	 <fates_comp_excln>-1</fates_comp_excln>
+	 -->
+     </non_pft_group>	
+  </parameters>
+</all>

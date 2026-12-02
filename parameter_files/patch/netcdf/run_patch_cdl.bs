@@ -1,0 +1,30 @@
+#!/bin/bash
+
+API='api33.0.0'
+API='api40.0.0'
+API='api41.0.0'
+BASE_CDL_FILE="fates_params_default_${API}.cdl"
+BASE_CDL_FILE="fates_params_default_${API}_morebins.cdl"
+PATCH_FILE="patch_${API}_${1}.xml"
+CDL_FILE="fates_params_${API}_${1}.cdl"
+NC_FILE="fates_params_${API}_${1}.nc"
+
+PATCH_DIR="${HOME}/models/OLMT/data/lnd/clm2/paramdata/"
+FATES_DIR="${HOME}/models/E3SM/components/elm/src/external_models/fates/parameter_files/"
+FATES_DIR="${HOME}/models/250904_E3SM/E3SM/components/elm/src/external_models/fates/parameter_files/"
+
+cp "${PATCH_DIR}cdl/$BASE_CDL_FILE" $FATES_DIR
+cp $PATCH_FILE $FATES_DIR
+cd $FATES_DIR
+
+../tools/BatchPatchParams.py --f ${PATCH_FILE}
+mv $CDL_FILE "${PATCH_DIR}cdl"
+rm "${FATES_DIR}$BASE_CDL_FILE"
+rm "${FATES_DIR}$PATCH_FILE"    
+
+cd "${PATCH_DIR}cdl"
+ncgen -o ../$NC_FILE $CDL_FILE
+
+
+
+# END #

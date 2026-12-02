@@ -1,0 +1,25 @@
+#!/bin/bash
+
+API='api25.5.0'
+DEFAULT_CDL_FILE="fates_params_${API}_default.cdl"
+PATCH_FILE="patch_${API}_${1}.xml"
+CDL_FILE="fates_params_${API}_${1}.cdl"
+NC_FILE="fates_params_${API}_${1}.nc"
+
+PATCH_DIR="/home/alp/models/OLMT/data/lnd/clm2/paramdata/"
+#FATES_DIR="/home/alp/models/FATES_CNP_221108/E3SM/components/elm/src/external_models/fates/parameter_files/"
+FATES_DIR="/home/alp/models/E3SM/components/elm/src/external_models/fates/parameter_files/"
+
+cp "${PATCH_DIR}cdl/$DEFAULT_CDL_FILE" $FATES_DIR
+cp $PATCH_FILE $FATES_DIR
+cd $FATES_DIR
+
+../tools/BatchPatchParams.py --f ${PATCH_FILE}
+mv $CDL_FILE "${PATCH_DIR}cdl"
+cd "${PATCH_DIR}cdl"
+
+ncgen -o ../$NC_FILE $CDL_FILE
+
+
+
+# END #

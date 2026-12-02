@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov, initially based on the patch created by Ryan Knox rgknox@lbl.gov. Please contact if using in published work. RK: The calibration uses the following datasets: ... </notes> 
+  <base_file>fates_params_default_api41.0.0_morebins.cdl</base_file>
+  <!--new_file>fates_params_api40.0.0_NGEET-LH_RK_e5.cdl</new_file-->
+  <new_file>fates_params_api41.0.0_test.cdl</new_file>
+  <pft_trim_list>1</pft_trim_list>
+  <parameters>
+    <pft_group ids="1">
+	 <!--nutrients-->
+	 <!--APW: tuning Vcmax to aim for GPP 3,000 gC m-2 yr-2 --> 
+	 <fates_leaf_vcmax25top>50</fates_leaf_vcmax25top>
+     </pft_group>
+  </parameters>
+</all>

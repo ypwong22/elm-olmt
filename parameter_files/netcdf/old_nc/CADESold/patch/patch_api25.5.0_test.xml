@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov as a test.</notes>
+  <base_file>fates_params_api25.5.0_default.cdl</base_file>
+  <new_file>fates_params_api25.5.0_test.cdl</new_file>
+  <pft_trim_list>2,6</pft_trim_list>
+  <parameters>
+    <pft_group ids="1,2">
+	 <!--nutrients -->
+	 <fates_leaf_vcmax25top>35,35</fates_leaf_vcmax25top>
+         <fates_cnp_turnover_nitr_retrans>0.45,0,0,0, 0.45,0,0,0</fates_cnp_turnover_nitr_retrans>
+	 <fates_alloc_organ_priority>1,1,3,4, 1,1,3,4</fates_alloc_organ_priority>
+     </pft_group>
+     <non_pft_group>	
+         <!--canopy dynamics --> 
+	 <fates_comp_excln>-1</fates_comp_excln>
+     </non_pft_group>	
+  </parameters>
+</all>

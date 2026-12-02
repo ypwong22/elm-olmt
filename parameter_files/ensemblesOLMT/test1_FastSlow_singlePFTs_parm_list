@@ -1,0 +1,6 @@
+fates_alloc_storage_cushion 0 1 10
+fates_mort_bmort 0 0.05 0.005
+fates_maintresp_leaf_ryan1991_baserate 0 3e-06 1.5e-06
+fates_leaf_vcmax25top 0 60 20
+fates_turnover_leaf_canopy 0 0.75 2
+fates_wood_density 0 0.3 0.9

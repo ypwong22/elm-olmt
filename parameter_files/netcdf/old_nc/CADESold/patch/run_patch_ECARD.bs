@@ -1,0 +1,31 @@
+#!/bin/bash
+
+DEFAULT_CDL_FILE="fates_params_api25.5.0_default.cdl"
+PATCH_FILE="patch_${1}_ECA.xml"
+PATCH_FILE_RD="patch_${1}_RD.xml"
+CDL_FILE="fates_params_${1}_ECA.cdl"
+CDL_FILE_RD="fates_params_${1}_RD.cdl"
+NC_FILE="fates_params_${1}_ECA.nc"
+NC_FILE_RD="fates_params_${1}_RD.nc"
+
+PATCH_DIR="/home/alp/models/OLMT/data/lnd/clm2/paramdata/"
+FATES_DIR="/home/alp/models/E3SM/components/elm/src/external_models/fates/parameter_files/"
+
+cp "${PATCH_DIR}cdl/$DEFAULT_CDL_FILE" $FATES_DIR
+cp "${PATCH_DIR}patch/$PATCH_FILE"     $FATES_DIR
+cp "${PATCH_DIR}patch/$PATCH_FILE_RD"  $FATES_DIR
+
+cd $FATES_DIR
+sed -i "s@REPLACE@${1}@g" $PATCH_FILE_RD
+../tools/BatchPatchParams.py --f ${PATCH_FILE}
+../tools/BatchPatchParams.py --f ${PATCH_FILE_RD}
+mv $CDL_FILE    "${PATCH_DIR}cdl"
+mv $CDL_FILE_RD "${PATCH_DIR}cdl"
+
+cd "${PATCH_DIR}cdl"
+ncgen -o ../$NC_FILE    $CDL_FILE
+ncgen -o ../$NC_FILE_RD $CDL_FILE_RD
+
+
+
+# END #

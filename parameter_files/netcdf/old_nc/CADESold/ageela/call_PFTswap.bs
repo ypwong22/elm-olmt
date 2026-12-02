@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# clean parameter file to modify - will be copied to OUT filename
+FATES_PARAMF=( fates_params_allom1.nc )
+FATES_PARAMF_OUT=( fates_params_1pft_allom1.nc )
+
+./FatesPFTIndexSwapper.py --pft-indices 4 --fin ${FATES_PARAMF} --fout ${FATES_PARAMF_OUT}  

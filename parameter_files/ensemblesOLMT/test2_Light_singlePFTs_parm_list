@@ -1,0 +1,7 @@
+fates_rad_leaf_xl 0 0.6 -0.4
+fates_rad_leaf_clumping_index 0 1 0.7
+fates_rad_leaf_rhovis 0 0.02 0.15
+fates_rad_leaf_tauvis 0 0.02 0.15
+fates_allom_d2bl1 0 0.08 0.25
+fates_allom_d2ca_coefficient_min 0 1.2 0.7
+fates_allom_blca_expnt_diff 0 0.05 -0.15

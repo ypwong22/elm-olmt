@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov, initially based on the patch created by Ryan Knox rgknox@lbl.gov. Please contact if using in published work.</notes> 
+  <base_file>fates_params_REPLACE_ECA.cdl</base_file>
+  <new_file>fates_params_REPLACE_RD.cdl</new_file>
+  <pft_list>1,2</pft_list>
+  <parameters>
+	 <!--nutrients--> 
+	 <!--RD - these values need to be halved when the new code on main comes in --> 
+	 <fates_cnp_vmax_nh4>4.5e-10,4.5e-10</fates_cnp_vmax_nh4>
+	 <fates_cnp_vmax_no3>4.5e-10,4.5e-10</fates_cnp_vmax_no3>
+  </parameters>
+</all>

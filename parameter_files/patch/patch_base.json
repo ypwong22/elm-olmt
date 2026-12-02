@@ -1,0 +1,19 @@
+{
+    "notes":"This parameter dataset was created by Ryan Knox rgknox@lbl.gov. Please contact if using in published work. The calibration uses the following datasets: [1] Ely et al. 2019. Leaf mass area, Panama. NGEE-Tropics data collection.http://dx.doi.org/10.15486/ngt/1411973 and [2] Condit et al. 2019. Complete data from the Barro Colorado 50-ha plot. https://doi.org/10.15146/5xcp-0d46. [3] Koven et al. 2019. Benchmarking and parameter sensitivity of physiological and vegetation dynamics using the functionally assembled terrestrial ecosystem simulator. Biogeosciences. The ECA nutrient aquisition parmeters are unconstrained, the file output naming convention vmn6phi is shorthand for vmax for nitrogen uptake is order e-6 and for phosphorus is excessively high.  These parameters were calibrated with the special fates modification in main/EDTypesMod.F90: nclmax = 3",
+    "usage":"This file should be passed as input to the batch patch python script in fates, from the parameter_files directory:, like so: (cd parameter_files;python tools/batch_patch_params.py --fin patch_default_bciopt224.json)",
+    "base_file":"/home/p41/models/OLMT/data/lnd/clm2/paramdata/fates_params_default_api44.1.0.json",
+    "new_file":"/home/p41/models/OLMT/data/lnd/clm2/paramdata/fates_params_api44.1.0_base.json",
+    "pft_trim_list": "all",
+    "dimensions":{
+      "fates_history_age_bins": 10,
+      "fates_history_size_bins": 13
+    },
+    "parameters":{
+	"non_pft_parameters":{
+            "fates_history_ageclass_bin_edges": [0.0, 1.0, 5.0, 10.0, 20.0, 40.0, 60.0, 100.0, 140.0, 200.0 ],
+            "fates_history_sizeclass_bin_edges": [0.0,  1.0,   1.6,   2.7,   4.5,   7.4,  12.0,  20.0,  33.0,  55.0,  90.0, 150.0, 240.0 ],
+            "fates_cohort_age_fusion_tol": [ 0.20 ],
+            "fates_cohort_size_fusion_tol": [ 0.20 ]
+	}
+    }
+}

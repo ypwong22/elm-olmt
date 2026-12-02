@@ -1,0 +1,6 @@
+fates_recruit_initd              0    0.1      0.4
+fates_allom_d2ca_coefficient_min 0    0.1      0.5
+fates_allom_d2ca_coefficient_max 0    0.5      1.5
+fates_allom_blca_expnt_diff      0   -0.15     0.0
+fates_allom_d2bl1                0    0.1      0.3
+fates_canopy_closure_thresh     -1    0.4      1.0

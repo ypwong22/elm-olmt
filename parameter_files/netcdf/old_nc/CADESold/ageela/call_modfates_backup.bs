@@ -1,0 +1,33 @@
+#!/bin/bash
+
+# clean parameter file to modify - will be copied to OUT filename
+FATES_PARAMF=( fates_params_default.nc )
+FATES_PARAMF_OUT=( fates_params_allom1.nc )
+#FATES_PARAMF_OUT=$FATES_PARAMF
+
+# fates variable name to modify
+#PARAM=( fates_wood_density )
+#PARAM=( fates_wood_density fates_wood_density )
+PARAM=( fates_allom_d2h1 fates_allom_d2h2 fates_allom_d2h3 )
+# pft number to modify
+PFT_NUM=( 4 4 4 )
+#PFT_NUM=( 4 3 )
+
+# values to set variables
+PARAM_VAL=( 0.3734 0.8833 0. )
+#PARAM_VAL=( 0.51 0.72 )
+
+ARGS="--fin ${FATES_PARAMF_OUT} --fout ${FATES_PARAMF_OUT} --O"
+
+echo ${ARGS}
+cd /home/ageela/data/param_files
+cp ${FATES_PARAMF} ${FATES_PARAMF_OUT} 
+echo cp ${FATES_PARAMF} ${FATES_PARAMF_OUT}
+
+((e=${#PARAM[*]}-1))
+for s in `seq 0 $e` ;do
+python modify_fates_paramfile.py ${ARGS} --var ${PARAM[$s]} --pft ${PFT_NUM[$s]} --val ${PARAM_VAL[$s]}
+done
+
+echo
+echo

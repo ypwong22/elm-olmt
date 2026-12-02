@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<all>
+  <notes>This parameter dataset was created by Anthony Walker walkerap@ornl.gov, initially based on the patch creasted by Ryan Knox rgknox@lbl.gov. Please contact if using in published work.</notes> 
+  <base_file>fates_params_default.cdl</base_file>
+  <new_file>fates_params_api25_FACE_ECA.cdl</new_file>
+  <pft_list>2,6</pft_list>
+  <parameters>
+	 <!--nutrients--> 
+	 <fates_leaf_vcmax25top>35,35</fates_leaf_vcmax25top>
+	 <fates_cnp_prescribed_nuptake>0,0</fates_cnp_prescribed_nuptake>
+	 <fates_cnp_prescribed_puptake>0,0</fates_cnp_prescribed_puptake>
+	 <fates_cnp_nfix1>0.0,0.0</fates_cnp_nfix1>
+         <fates_cnp_vmax_nh4>8e-08,8e-08</fates_cnp_vmax_nh4>
+	 <fates_cnp_vmax_no3>8e-08,8e-08</fates_cnp_vmax_no3>
+	 <fates_cnp_vmax_p>3e-07,3e-07</fates_cnp_vmax_p>
+	 <fates_cnp_eca_vmax_ptase>3e-08,3e-08</fates_cnp_eca_vmax_ptase>
+         <fates_cnp_turnover_nitr_retrans>0.45,0.45,0,0,0,0,0,0</fates_cnp_turnover_nitr_retrans>
+	 <fates_cnp_turnover_phos_retrans>0.45,0.45,0,0,0,0,0,0</fates_cnp_turnover_phos_retrans>
+         <fates_stoich_nitr>0.0125,0.0125,0.0077,0.0077,0.0014,0.0014,0.0014,0.0014</fates_stoich_nitr>
+	 <fates_stoich_phos>0.0008,0.0008,0.0005,0.0005,8.75e-05,8.75e-05,8.75e-05,8.75e-05</fates_stoich_phos>
+	 
+         <!--storage-->
+	 <fates_cnp_store_ovrflw_frac>1,1</fates_cnp_store_ovrflw_frac>
+	 <fates_alloc_storage_cushion>5,5</fates_alloc_storage_cushion>
+	 <fates_cnp_nitr_store_ratio>3,3</fates_cnp_nitr_store_ratio>
+	 <fates_cnp_phos_store_ratio>3,3</fates_cnp_phos_store_ratio>
+	 
+	 <!--allocation & allometry--> 
+	 <fates_alloc_organ_priority>1,1,1,1,3,3,4,4</fates_alloc_organ_priority>
+	 <fates_leaf_slamax>0.03991654,0.03991654</fates_leaf_slamax>
+	 <fates_leaf_slatop>0.01995827,0.01995827</fates_leaf_slatop>
+         <fates_turnover_leaf>2,1</fates_turnover_leaf>
+	 <fates_allom_l2fr>0.5,0.5</fates_allom_l2fr>
+	 <fates_allom_la_per_sa_int>0.5,0.5</fates_allom_la_per_sa_int>
+	 <fates_allom_la_per_sa_slp>0.0,0.0</fates_allom_la_per_sa_slp>
+	 <fates_wood_density>0.8375,0.8375</fates_wood_density>
+	 <fates_allom_agb_frac>0.8,0.8</fates_allom_agb_frac>
+         <fates_recruit_seed_alloc>0.0468,0.0468</fates_recruit_seed_alloc>
+	 
+	 <fates_allom_lmode>3,3</fates_allom_lmode>
+	 <fates_allom_fmode>2,2</fates_allom_fmode>
+	 <fates_allom_amode>3,3</fates_allom_amode>
+	 <fates_allom_hmode>5,5</fates_allom_hmode>
+	 <fates_allom_agb1>0.0673,0.0673</fates_allom_agb1>
+	 <fates_allom_agb2>0.976,0.976</fates_allom_agb2>
+	 <fates_allom_agb3>-9,-9</fates_allom_agb3>
+	 <fates_allom_agb4>-9,-9</fates_allom_agb4>
+	 <fates_allom_d2h1>57.6,57.6</fates_allom_d2h1>
+	 <fates_allom_d2h2>0.74,074</fates_allom_d2h2>
+	 <fates_allom_d2h3>21.6,21.6</fates_allom_d2h3>
+	 <fates_allom_dbh_maxheight>200,200</fates_allom_dbh_maxheight>
+	 <fates_allom_d2bl1>0.1267,0.1267</fates_allom_d2bl1>
+	 <fates_allom_d2bl2>1.2813,1.2813</fates_allom_d2bl2>
+	 <fates_allom_d2bl3>-9,-9</fates_allom_d2bl3>
+	 <fates_allom_d2ca_coefficient_max>0.7687,0.7687</fates_allom_d2ca_coefficient_max>
+	 <fates_allom_d2ca_coefficient_min>0.7687,0.7687</fates_allom_d2ca_coefficient_min>
+	
+	 <!--recruitment, mortality--> 
+	 <fates_recruit_seed_supplement>0.001,0.001</fates_recruit_seed_supplement>
+         <fates_mort_bmort>0.013,0.013</fates_mort_bmort>
+	 <fates_mort_scalar_cstarvation>0.02956,0.02956</fates_mort_scalar_cstarvation>
+	
+	 <!--scalar value canopy dynamics --> 
+	 <fates_comp_excln>-1</fates_comp_excln>
+	 <fates_canopy_closure_thresh>0.8</fates_canopy_closure_thresh>
+	 <fates_mort_disturb_frac>0.75</fates_mort_disturb_frac>
+	 <fates_mort_understorey_death>0.5</fates_mort_understorey_death>
+  </parameters>
+</all>
